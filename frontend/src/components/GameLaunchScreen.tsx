@@ -47,10 +47,10 @@ export function GameLaunchScreen({
   return (
     <motion.div
       key={`launch-screen-${game.id}`}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: isReady ? 0 : 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: isReady ? 0.72 : 0.75, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: isReady ? 0 : 1, scale: isReady ? 1.03 : 1 }}
+      exit={{ opacity: 0, scale: 1.02 }}
+      transition={{ duration: isReady ? 0.65 : 0.62, ease: [0.22, 1, 0.36, 1] }}
       style={{
         position: "fixed",
         inset: 0,
@@ -60,22 +60,22 @@ export function GameLaunchScreen({
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
-        willChange: "opacity",
+        willChange: "transform, opacity",
       }}
     >
-      {/* Background Artwork with subtle, tight scale settle & silky fade */}
+      {/* Background Artwork with smooth hero zoom-in */}
       {artSrc ? (
         <motion.img
           src={artSrc}
           alt={game.title}
-          initial={{ scale: 1.03, opacity: 0 }}
+          initial={{ scale: 1.0, opacity: 0.25 }}
           animate={{
-            scale: isReady ? 1.02 : 1.0,
-            opacity: isReady ? 0 : 0.86,
+            scale: isReady ? 1.09 : 1.06,
+            opacity: isReady ? 0.2 : 0.88,
           }}
           transition={{
-            scale: { duration: isReady ? 0.75 : 1.6, ease: [0.16, 1, 0.3, 1] },
-            opacity: { duration: isReady ? 0.65 : 0.95, ease: [0.16, 1, 0.3, 1] },
+            scale: { duration: isReady ? 0.7 : 18, ease: [0.22, 1, 0.36, 1] },
+            opacity: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
           }}
           style={{
             position: "absolute",
@@ -118,9 +118,9 @@ export function GameLaunchScreen({
 
       {/* Foreground Console Presentation */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: isReady ? 0 : 1, y: isReady ? -4 : 0 }}
-        transition={{ delay: isReady ? 0 : 0.22, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ opacity: 0, y: 22 }}
+        animate={{ opacity: isReady ? 0 : 1, y: isReady ? -6 : 0 }}
+        transition={{ delay: isReady ? 0 : 0.14, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: "relative",
           zIndex: 2,
