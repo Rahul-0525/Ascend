@@ -8,7 +8,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
 
-![Ascend Library Shelf View](docs/screenshots/library-shelf.jpg)
+![Ascend Library Hero View](docs/screenshots/library-hero.jpg)
 
 ---
 
@@ -27,21 +27,66 @@ It is built for players who care about presentation, controller-first navigation
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/library-shelf.jpg" alt="Ascend Shelf Library" />
-      <p align="center"><sub><b>Shelf Layout</b> — Full-bleed hero artwork, extracted accent lighting, and keyboard/controller prompts</sub></p>
+      <img src="docs/screenshots/boot-screen.png" alt="Ascend Boot Screen" />
+      <p align="center"><sub><b>Boot Screen</b> — Timed to custom startup audio</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/library-top.jpg" alt="Ascend Top-Bar Library" />
-      <p align="center"><sub><b>Top-Bar Layout</b> — Configurable game row placement with bottom space navigation</sub></p>
+      <img src="docs/screenshots/lock-screen.jpg" alt="Ascend Lock Screen" />
+      <p align="center"><sub><b>Lock Screen</b> — Customizable clock styles, placement, and wallpaper</sub></p>
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
-      <img src="docs/screenshots/profile-insights.jpg" alt="Ascend Profile and Insights" width="75%" />
-      <p align="center"><sub><b>Profile &amp; Habit Insights</b> — Completion metrics, critic alignment, studio gravity, and rotating session insights</sub></p>
+    <td width="50%">
+      <img src="docs/screenshots/library-hero.jpg" alt="Ascend Library Shelf View" />
+      <p align="center"><sub><b>Library</b> — Full-bleed hero artwork, extracted accent lighting, and controller prompts</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/game-details.jpg" alt="Ascend Game Details" />
+      <p align="center"><sub><b>Game Details</b> — Status, rating, notes, sessions, and artwork controls</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/chronicle.jpg" alt="Ascend Chronicle" />
+      <p align="center"><sub><b>Chronicle</b> — Monthly timeline of completed games</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/profile.jpg" alt="Ascend Profile and Insights" />
+      <p align="center"><sub><b>Profile</b> — Taste &amp; habit insights with Defining Worlds</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/telemetry-overview.jpg" alt="Ascend Telemetry Overview" />
+      <p align="center"><sub><b>Telemetry Overview</b> — Activity calendar, status breakdown, and genres played</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/telemetry-analytics.jpg" alt="Ascend Telemetry Analytics" />
+      <p align="center"><sub><b>Telemetry Deep Dive</b> — Studios, 24-hour play clock, session depth, and critic scatter</sub></p>
     </td>
   </tr>
 </table>
+
+<details>
+<summary><b>Settings &amp; Customization Screenshots</b> (Library, Experience, Integrations)</summary>
+<br />
+<table>
+  <tr>
+    <td width="33%">
+      <img src="docs/screenshots/settings-library.png" alt="Settings Library Manager" />
+      <p align="center"><sub><b>Library Manager</b></sub></p>
+    </td>
+    <td width="33%">
+      <img src="docs/screenshots/settings-experience.png" alt="Settings Experience" />
+      <p align="center"><sub><b>General &amp; Experience</b></sub></p>
+    </td>
+    <td width="33%">
+      <img src="docs/screenshots/settings-integrations.png" alt="Settings Integrations" />
+      <p align="center"><sub><b>IGDB &amp; Artwork Integrations</b></sub></p>
+    </td>
+  </tr>
+</table>
+</details>
 
 ---
 
