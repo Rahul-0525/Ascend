@@ -388,7 +388,7 @@ export function App() {
     async (game: Game) => {
       try {
         sound.launch();
-        triggerRumble(settings.rumble_enabled, 0.45, 0.25, 180);
+        triggerRumble(settings.rumble_enabled, 0.48, 0.34, 150);
         setLastLaunchedGameId(game.id);
         const status = await api.launchGame(game.id);
         setLauncherStatus(status);
@@ -416,7 +416,7 @@ export function App() {
 
   const startUnlock = useCallback(() => {
     sound.unlock();
-    triggerRumble(settings.rumble_enabled, 0.25, 0.15, 100);
+    triggerRumble(settings.rumble_enabled, 0.55, 0.4, 150);
     setWaterfallKey((k) => k + 1);
     setStage("ready");
   }, [settings.rumble_enabled]);
@@ -425,6 +425,15 @@ export function App() {
     sound.back();
     setStage("lock");
   }, []);
+
+  const runningGame = games.find((g) => g.id === launcherStatus.game_id);
+  const launchingGame = runningGame || games.find((g) => g.id === lastLaunchedGameId) || null;
+  const launchPhase = launcherStatus.phase || (launcherStatus.running ? "running" : "idle");
+  const showLaunchScreen =
+    stage === "ready" &&
+    Boolean(launchingGame) &&
+    launchPhase !== "idle" &&
+    launchPhase !== "running";
 
   const handleControllerAction = useCallback(
     (action: ControllerAction) => {
@@ -444,6 +453,11 @@ export function App() {
         if (action === "confirm" || action === "back") {
           setStage(settings.show_lock_screen ? "lock" : "ready");
         }
+        return;
+      }
+
+      if (showLaunchScreen) {
+        window.dispatchEvent(new CustomEvent("ascend-pad", { detail: action }));
         return;
       }
 
@@ -610,6 +624,7 @@ export function App() {
       quitConfirmOpen,
       quitChoice,
       launcherStatus.running,
+      showLaunchScreen,
     ]
   );
 
@@ -619,6 +634,7 @@ export function App() {
     {
       disabled: launcherStatus.running,
       xinputActive: xinputCount > 0,
+      rumbleEnabled: settings.rumble_enabled,
       onRightStickScroll: (dx, dy) => {
         const containers = Array.from(
           document.querySelectorAll<HTMLElement>('[data-scroll-container="true"]')
@@ -645,14 +661,6 @@ export function App() {
 
   // Prefer authoritative Windows XInput count; only fall back to 1 if browser sees a non-XInput pad
   const effectivePadCount = xinputCount > 0 ? xinputCount : (connectedPadCount > 0 ? 1 : 0);
-  const runningGame = games.find((g) => g.id === launcherStatus.game_id);
-  const launchingGame = runningGame || games.find((g) => g.id === lastLaunchedGameId) || null;
-  const launchPhase = launcherStatus.phase || (launcherStatus.running ? "running" : "idle");
-  const showLaunchScreen =
-    stage === "ready" &&
-    Boolean(launchingGame) &&
-    launchPhase !== "idle" &&
-    launchPhase !== "running";
 
   const promptItems = useMemo(
     () => [
@@ -817,21 +825,23 @@ export function App() {
           <GameLaunchScreen
             game={launchingGame}
             status={launcherStatus}
+            inputMode={inputMode}
             onRetry={() => handleLaunchGame(launchingGame)}
             onDismiss={async () => {
+              setLastLaunchedGameId(null);
+              setLauncherStatus({
+                running: false,
+                game_id: null,
+                started_at: null,
+                elapsed_seconds: 0,
+                phase: "idle",
+                status_text: "",
+                error: null,
+              });
               try {
-                const next = await api.dismissLaunchStatus();
-                setLauncherStatus(next);
+                await api.dismissLaunchStatus();
               } catch {
-                setLauncherStatus({
-                  running: false,
-                  game_id: null,
-                  started_at: null,
-                  elapsed_seconds: 0,
-                  phase: "idle",
-                  status_text: "",
-                  error: null,
-                });
+                // already cleared locally
               }
             }}
           />

@@ -1,11 +1,14 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { RotateCcw, ArrowLeft } from "lucide-react";
 import { mediaUrl } from "../api";
+import type { InputMode } from "../input/useController";
 import type { Game, LauncherStatus } from "../types";
 
 interface GameLaunchScreenProps {
   game: Game;
   status: LauncherStatus;
+  inputMode?: InputMode;
   onRetry: () => void;
   onDismiss: () => void;
 }
@@ -13,6 +16,7 @@ interface GameLaunchScreenProps {
 export function GameLaunchScreen({
   game,
   status,
+  inputMode = "keyboard",
   onRetry,
   onDismiss,
 }: GameLaunchScreenProps) {
@@ -22,6 +26,29 @@ export function GameLaunchScreen({
   const phase = status.phase || "initiating";
   const isErrorOrCancelled = phase === "failed" || phase === "cancelled";
   const isReady = phase === "ready";
+  const [focusedBtn, setFocusedBtn] = useState<"retry" | "dismiss">("retry");
+
+  useEffect(() => {
+    if (!isErrorOrCancelled) return;
+    setFocusedBtn("retry");
+  }, [isErrorOrCancelled]);
+
+  useEffect(() => {
+    if (!isErrorOrCancelled) return;
+    const onPad = (ev: Event) => {
+      const act = (ev as CustomEvent<string>).detail;
+      if (act === "left" || act === "right" || act === "up" || act === "down") {
+        setFocusedBtn((prev) => (prev === "retry" ? "dismiss" : "retry"));
+      } else if (act === "confirm") {
+        if (focusedBtn === "retry") onRetry();
+        else onDismiss();
+      } else if (act === "back") {
+        onDismiss();
+      }
+    };
+    window.addEventListener("ascend-pad", onPad);
+    return () => window.removeEventListener("ascend-pad", onPad);
+  }, [isErrorOrCancelled, focusedBtn, onRetry, onDismiss]);
 
   const phaseProgress =
     phase === "initiating"
@@ -255,7 +282,16 @@ export function GameLaunchScreen({
                   type="button"
                   onClick={onRetry}
                   className="btn-primary"
-                  style={{ borderRadius: 999, padding: "8px 18px", fontSize: 12.5 }}
+                  style={{
+                    borderRadius: 999,
+                    padding: "8px 18px",
+                    fontSize: 12.5,
+                    outline:
+                      inputMode === "gamepad" && focusedBtn === "retry"
+                        ? "2px solid rgba(255,255,255,0.9)"
+                        : "none",
+                    outlineOffset: 3,
+                  }}
                 >
                   <RotateCcw size={13} />
                   Retry Launch
@@ -264,7 +300,16 @@ export function GameLaunchScreen({
                   type="button"
                   onClick={onDismiss}
                   className="btn-ghost"
-                  style={{ borderRadius: 999, padding: "8px 18px", fontSize: 12.5 }}
+                  style={{
+                    borderRadius: 999,
+                    padding: "8px 18px",
+                    fontSize: 12.5,
+                    outline:
+                      inputMode === "gamepad" && focusedBtn === "dismiss"
+                        ? "2px solid rgba(255,255,255,0.9)"
+                        : "none",
+                    outlineOffset: 3,
+                  }}
                 >
                   <ArrowLeft size={13} />
                   Return to Library

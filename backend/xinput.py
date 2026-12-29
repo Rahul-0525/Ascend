@@ -70,11 +70,16 @@ def get_connected_controller_count() -> int:
     return count
 
 
+_rumble_lock = threading.Lock()
+_rumble_timer: threading.Timer | None = None
+
+
 def trigger_xinput_rumble(strong: float = 0.25, weak: float = 0.14, duration_ms: int = 110) -> None:
     if _xinput_dll is None:
         return
 
     def _run() -> None:
+        global _rumble_timer
         vib = _XINPUT_VIBRATION(
             wLeftMotorSpeed=int(max(0.0, min(1.0, strong)) * 65535),
             wRightMotorSpeed=int(max(0.0, min(1.0, weak)) * 65535),
@@ -91,10 +96,22 @@ def trigger_xinput_rumble(strong: float = 0.25, weak: float = 0.14, duration_ms:
         if active_slot is None:
             return
         try:
-            _xinput_dll.XInputSetState(active_slot, ctypes.byref(vib))
-            time.sleep(max(0.03, duration_ms / 1000.0))
-            off = _XINPUT_VIBRATION(0, 0)
-            _xinput_dll.XInputSetState(active_slot, ctypes.byref(off))
+            with _rumble_lock:
+                if _rumble_timer is not None:
+                    _rumble_timer.cancel()
+                    _rumble_timer = None
+                _xinput_dll.XInputSetState(active_slot, ctypes.byref(vib))
+
+                def _stop() -> None:
+                    try:
+                        off = _XINPUT_VIBRATION(0, 0)
+                        _xinput_dll.XInputSetState(active_slot, ctypes.byref(off))
+                    except Exception:
+                        pass
+
+                _rumble_timer = threading.Timer(max(0.02, duration_ms / 1000.0), _stop)
+                _rumble_timer.daemon = True
+                _rumble_timer.start()
         except Exception:
             pass
 
